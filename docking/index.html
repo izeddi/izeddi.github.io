@@ -1,1 +1,373 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docking Molecular COVID-19 (8E25)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f7f7;
+      line-height: 1.7;
+    }
+    body[data-bs-theme="dark"] {
+      background: #1f1f1f;
+    }
+    body[data-bs-theme="dark"] .navbar {
+      background: rgba(40, 40, 40, 0.6);
+    }
+    body[data-bs-theme="dark"] .card, body[data-bs-theme="dark"] video {
+      box-shadow: 0 4px 20px rgba(255,255,255,0.05);
+    }
 
+    /* Logo circular i adaptatiu */
+    .logo {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    @media (max-width: 576px) {
+      .logo {
+        width: 30px;
+        height: 30px;
+      }
+    }
+    @media (min-width: 992px) {
+      .logo {
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    /* Contenidors per millorar el disseny */
+    .content-box {
+      background: white;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-top: 20px;
+      margin-bottom: 25px;
+    }
+    body[data-bs-theme="dark"] .content-box {
+      background: #2c2c2c;
+      box-shadow: 0 4px 20px rgba(255,255,255,0.05);
+    }
+
+    /* Targetes interiors */
+    .content-box.article {
+      border: 1px solid rgba(0,0,0,0.06);
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+    body[data-bs-theme="dark"] .content-box.article {
+      background: #252525;
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    /* Títols centrats */
+    h1, h3 {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .article h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    .article h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Espai opcional per a captures 3D */
+    .capture-placeholder {
+      border: 2px dashed #adb5bd;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      color: #6c757d;
+      background: rgba(0,0,0,0.02);
+    }
+    body[data-bs-theme="dark"] .capture-placeholder {
+      border-color: #555;
+      color: #adb5bd;
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* Referències APA 7 */
+    .apa-ref {
+      padding-left: 2em;
+      text-indent: -2em;
+      margin-bottom: 0.9rem;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+
+    /* Navbar */
+    #mainNavbar {
+      background-color: #ffffff;
+      z-index: 1030;
+      border-radius: 16px;
+      margin: 10px;
+      padding: 8px 16px;
+      transition: background-color 0.3s ease;
+    }
+    body[data-bs-theme="dark"] #mainNavbar {
+      background-color: #2c2c2c;
+    }
+    #mainNavbar .navbar-brand,
+    #mainNavbar .nav-link,
+    #themeToggle {
+      color: #000;
+    }
+    body[data-bs-theme="dark"] #mainNavbar .navbar-brand,
+    body[data-bs-theme="dark"] #mainNavbar .nav-link,
+    body[data-bs-theme="dark"] #themeToggle {
+      color: #fff;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    body[data-bs-theme="dark"] .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+  </style>
+</head>
+<body data-bs-theme="light">
+
+  <!-- Navbar -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg shadow">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="https://izeddi.github.io">
+        <img src="https://izeddi.github.io/logo.png" alt="Logo" class="logo rounded-circle me-2">
+        <span class="fw-bold">Web de Ilyas</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-diagram-project me-1"></i> Cerca IA vs Google Academic
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
+              <li><a class="dropdown-item" href="https://izeddi.github.io/cerca"><i class="fa-solid fa-seedling me-1"></i> Recerca Tomàquet</a></li>
+              <li><a class="dropdown-item active" href="#"><i class="fa-solid fa-virus-covid me-1"></i> Docking COVID-19 (8E25)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-c me-1"></i> Programació en C
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
+              <li><a class="dropdown-item" href="https://izeddi.github.io/printf"><i class="fa-solid fa-folder-open me-1"></i> Exercici amb Printf</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/scanf"><i class="fa-solid fa-folder-open me-1"></i> Exercici amb Scanf</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/condicionals"><i class="fa-solid fa-folder-open me-1"></i> Exercici amb Condicionals</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/funcio"><i class="fa-solid fa-folder-open me-1"></i> Exercici amb Funció</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/pau"><i class="fa-solid fa-folder-open me-1"></i> Exercici PAU</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="proj3Dropdown" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-folder-open me-1"></i> Contaminació i Salut al Baix Llobregat
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="proj3Dropdown">
+              <li><a class="dropdown-item" href="https://izeddi.github.io/contaminacio"><i class="fa-solid fa-head-side-mask me-1"></i> Contaminació i Salut Respiratòria a El Prat (Sagnier)</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/epi"><i class="fa-solid fa-head-side-mask me-1"></i> Environmental Epidemiological Analysis</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/dlnm"><i class="fa-solid fa-smog me-1"></i> Distributed Lag Non-linear Models</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/epidemiologia"><i class="fa-solid fa-industry me-1"></i> Resultats de El Prat (Sagnier)</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="proj4Dropdown" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-table-tennis-paddle-ball me-1"></i> Ping Pong
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="proj4Dropdown">
+              <li><a class="dropdown-item" href="https://izeddi.github.io/pongv1"><i class="fa-solid fa-baseball me-1"></i> Pong-V1</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/pongv2"><i class="fa-solid fa-baseball me-1"></i> Pong-V2</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/pongv3"><i class="fa-solid fa-baseball me-1"></i> Pong-V3</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/pongv4"><i class="fa-solid fa-baseball me-1"></i> Pong-V4</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/pongv5"><i class="fa-solid fa-baseball me-1"></i> Pong-V5</a></li>
+              <li><a class="dropdown-item" href="https://izeddi.github.io/pongv6"><i class="fa-solid fa-baseball me-1"></i> Pong-V6</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <button id="themeToggle" class="ms-2 btn" aria-label="Canviar tema">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <div class="container content-box">
+    <div class="text-center">
+      <h1 class="display-5 fw-bold mb-3">Docking molecular contra el virus de la COVID-19 (8E25)</h1>
+    </div>
+
+
+    <div class="content-box article" data-aos="fade-up">
+      <h1>1. Objectiu del projecte</h1>
+      <p>
+        L’objectiu d’aquest treball és aplicar el docking molecular (simulació per ordinador) per analitzar si un compost natural de les plantes pot unir-se a una proteïna clau del coronavirus i frenar-lo, comparant-lo amb un medicament antiviral de referència. En aquest plantejament hi ha tres elements principals:
+      </p>
+      <ul>
+        <li class="mb-2"><strong>El virus (SARS-CoV-2):</strong> És l’agent que causa la COVID-19 i que necessita entrar dins de les nostres cèl·lules per poder-se multiplicar.</li>
+        <li class="mb-2"><strong>La proteïna diana (Proteasa Principal, codi <code>8E25</code>):</strong> És una proteïna essencial del mateix virus que li serveix per preparar les seves peces i reproduir-se. És el punt d’acció que volem bloquejar.</li>
+        <li><strong>Els compostos candidats (Nirmatrelvir i Quercetina):</strong> Són les molècules que posem a prova. Comparem un medicament antiviral comercial <strong>(nirmatrelvir)</strong> amb un compost natural present a les plantes <strong>quercetina</strong>, de la família dels flavonoides per veure si s’acoblen a la proteïna diana i n’aturen l’activitat.</li>
+      </ul>
+      <p class="mb-0">
+        Mitjançant el docking molecular simulem milers de posicions i orientacions d’aquestes molècules a prop de la proteïna per observar com hi encaixen i quina força d’unió tenen abans de fer proves costoses al laboratori.
+      </p>
+    </div>
+
+ 
+    <div class="content-box article" data-aos="fade-up">
+      <h1>2. Com actua el virus i quin paper fa la proteïna diana?</h1>
+
+      <h4>Com es multiplica el coronavirus dins la cèl·lula</h4>
+      <p>
+        A escala molecular, el coronavirus és una càpsula de greix amb espícules a la superfície (la proteïna S) que guarda al seu interior el material genètic amb les instruccions del virus. Com que per si sol no pot fer còpies d’ell mateix, segueix aquests passos dins el nostre cos:
+      </p>
+      <ol>
+        <li class="mb-2"><strong>Entrada a la cèl·lula:</strong> Les espícules de la superfície del virus s’uneixen a un receptor de les cèl·lules humanes dels pulmons per poder-hi entrar.</li>
+        <li class="mb-2"><strong>Alliberament de les instruccions:</strong> Un cop a dins, el virus deixa anar el seu material genètic perquè la cèl·lula el llegeixi.</li>
+        <li class="mb-2"><strong>Fabricació de peces en bloc:</strong> La cèl·lula segueix aquestes instruccions i fabrica cadenes llargues de proteïnes virals enganxades entre si.</li>
+        <li><strong>Tall, muntatge i sortida:</strong> La proteïna diana talla aquestes cadenes perquè es formin nous virus i surtin a infectar més cèl·lules.</li>
+      </ol>
+
+      <h4>Per què és tan important aturar aquesta reproducció?</h4>
+      <p>
+        La reproducció del virus és el motor de la malaltia: com més ràpid es multiplica, més cèl·lules infecta i més forts són els símptomes. Si aconseguim bloquejar un pas clau de com el virus prepara les seves peces, li dificultem molt estendre’s i el sistema immunitari guanya avantatge per controlar la infecció.
+      </p>
+
+      <h4>La proteïna diana: les "tisores" del virus (<code>8E25</code>)</h4>
+      <p>
+        La proteïna que fem servir de diana s’anomena <strong>Proteasa Principal</strong> (<em>Main Protease</em>). La seva funció és actuar com unes tisores moleculars: talla les cadenes de proteïnes del virus en 11 punts diferents perquè cada peça quedi lliure i permeti fabricar nous virus.
+      </p>
+      <p class="mb-0">
+        Si una molècula candidata entra a la zona activa d’aquestes tisores i la tapa, la proteïna deixa de tallar i la replicació del virus queda bloquejada. A més, com que és una proteïna pròpia del virus, estudiar com s’hi uneixen molècules naturals permet buscar tractaments que frenin el virus sense danyar les nostres cèl·lules.
+      </p>
+    </div>
+
+    <div class="content-box article" data-aos="fade-up">
+      <h1>3. Simulació, comprovació i resultats</h1>
+      <p>
+        Basant-nos en la metodologia de Shivanika et al. (2020), per assegurar que la simulació és fiable i interpretar els resultats seguim aquests punts:
+      </p>
+      <ul>
+        <li class="mb-2"><strong>Prova de control (Redocking):</strong> El model 3D real de la proteïna (<code>8E25</code>) ja porta un inhibidor enganxat a la seva zona activa. Abans de provar res nou, el traiem i fem que el programa el torni a col·locar. Com que l’ordinador el situa pràcticament al mateix lloc original amb una desviació mínima, comprovem que el mètode funciona bé i evitem falsos positius.</li>
+        <li class="mb-2"><strong>Mesura de la força d’unió (kcal/mol):</strong> Per cada molècula provada, el programa calcula una energia d’unió en <strong>kcal/mol</strong>.<strong> Com més negatiu és el valor, més forta i estable és la unió</strong> dins la proteïna.</li>
+        <li><strong>Per què compostos naturals?</strong> Les plantes produeixen compostos defensius (com els flavonoides) que presenten molt baixa toxicitat i menys efectes secundaris que molts fàrmacs sintètics, tot i que a la vida real de vegades tenen una absorció oral més limitada.</li>
+      </ul>
+
+      <div class="table-responsive my-3">
+        <table class="table table-bordered align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th>Compost</th>
+              <th>Origen</th>
+              <th>Força Unió(kcal/mol)</th>
+              <th>Interpretació</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nirmatrelvir</strong></td>
+              <td>Medicament antiviral de referència</td>
+              <td><strong>-8,0 a -9,5 kcal/mol</strong></td>
+              <td>S’uneix amb molta força a la zona activa i bloqueja les «tisores» del virus.</td>
+            </tr>
+            <tr>
+              <td><strong>Quercetina</strong></td>
+              <td>Compost natural de plantes (flavonoide)</td>
+              <td><strong>-6,8 a -7,8 kcal/mol</strong></td>
+              <td>Encaixa força bé al mateix forat, tot i que a la pràctica el cos l’absorbeix pitjor que un medicament formulat (Shivanika et al., 2020).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mb-0">
+        Aquesta línia coincideix amb els resultats de Shivanika et al. (2020), que van avaluar 200 compostos naturals de plantes contra aquesta mateixa proteasa (Main Protease) i van comprovar que els compostos de la família de la quercetina (com la <em>rutina</em>, que és quercetina unida a un sucre natural, amb -11,33 kcal/mol) aconsegueixen unions molt estables comparables als fàrmacs antivirals aprovats, demostrant que són bons candidats per estudiar al laboratori.
+      </p>
+    </div>
+
+    <!-- Secció 4: Eines utilitzades -->
+    <div class="content-box article" data-aos="fade-up">
+      <h1>4. Eines que utilitzem per fer l’estudi</h1>
+      <p>Per preparar les molècules, fer els càlculs de docking i visualitzar el resultat en 3D fem servir aquestes eines:</p>
+      <ul>
+        <li class="mb-2"><strong>RCSB PDB i PubChem:</strong> Bases de dades científiques d’on descarreguem l’estructura 3D de la proteïna del virus (<code>8E25</code>) i les molècules candidates.</li>
+        <li class="mb-2"><strong>Open Babel:</strong> Ens serveix per preparar, netejar i convertir els fitxers de les molècules als formats adequats perquè el programa de càlcul els llegeixi sense errors.</li>
+        <li class="mb-2"><strong>QuickVina-W:</strong> És el programa de <em>docking</em> que prova milers d’orientacions dins la zona activa de la proteïna i calcula la puntuació en <strong>kcal/mol</strong>.</li>
+        <li><strong>UCSF ChimeraX / UCSF Chimera:</strong> Ens permeten visualitzar en 3D la proteïna i la molècula, comprovar com encaixen en l’espai i observar amb claredat els punts d’unió entre totes dues.</li>
+      </ul>
+
+      <div class="text-center mt-4">
+  <img src="izeddi.github.io/docking/captura_docking.png" class="img-fluid rounded shadow-sm">
+</div>
+ 
+
+    <div class="content-box article" data-aos="fade-up">
+      <h1>5. Fonts</h1>
+      
+      <p class="apa-ref">Shivanika, C., Deepak Kumar, S., Venkataraghavan, R., Tiwari, P., Sumitha, A., &amp; Brindha Devi, P. (2020). Molecular docking, validation, dynamics simulations, and pharmacokinetic prediction of natural compounds against the SARS-CoV-2 main-protease. <em>Journal of Biomolecular Structure and Dynamics</em>, 1–27. <a href="https://doi.org/10.1080/07391102.2020.1815584" target="_blank" rel="noopener">https://doi.org/10.1080/07391102.2020.1815584</a></p>
+    </div>
+  </div>
+
+ 
+  <button id="backToTop" class="btn btn-primary" style="position: fixed; bottom: 25px; right: 25px; display:none; border-radius: 50%;" aria-label="Tornar a dalt">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+
+    themeToggle.addEventListener('click', () => {
+      if (document.body.getAttribute('data-bs-theme') === 'dark') {
+        document.body.setAttribute('data-bs-theme', 'light');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+      } else {
+        document.body.setAttribute('data-bs-theme', 'dark');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+    });
+  </script>
+  <script>
+    const btn = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      btn.style.display = window.scrollY > 200 ? "block" : "none";
+    });
+
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  </script>
+</body>
+</html>
